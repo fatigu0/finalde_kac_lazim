@@ -55,49 +55,61 @@ def fkl():
         elif (aasinir == 100):
             tablo.append({"Harf Notu": "AA", "Gerekli Final Notu": "100"})
         else:
-            tablo.append({"Harf Notu": "AA", "Gerekli Final Notu": f"{aasinir}-100"})
+            tablo.append({"Harf Notu": "AA", "Gerekli Final Notu": f"{max(0, aasinir)}-100"})
 
         if (basinir > 100):
             tablo.append({"Harf Notu": "BA", "Gerekli Final Notu": "Alınamaz"})
+        elif (aasinir <= 0):
+            tablo.append({"Harf Notu": "BA", "Gerekli Final Notu": "-"})
         elif (basinir == 100):
             tablo.append({"Harf Notu": "BA", "Gerekli Final Notu": "100"})
         else:
-            tablo.append({"Harf Notu": "BA", "Gerekli Final Notu": f"{basinir}-{min(aasinir-1, 100)}"})
+            tablo.append({"Harf Notu": "BA", "Gerekli Final Notu": f"{max(0, basinir)}-{min(aasinir-1, 100)}"})
 
         if (bbsinir > 100):
             tablo.append({"Harf Notu": "BB", "Gerekli Final Notu": "Alınamaz"})
+        elif (basinir <= 0):
+            tablo.append({"Harf Notu": "BB", "Gerekli Final Notu": "-"})
         elif (bbsinir == 100):
             tablo.append({"Harf Notu": "BB", "Gerekli Final Notu": "100"})
         else:
-            tablo.append({"Harf Notu": "BB", "Gerekli Final Notu": f"{bbsinir}-{min(basinir-1, 100)}"})
+            tablo.append({"Harf Notu": "BB", "Gerekli Final Notu": f"{max(0, bbsinir)}-{min(basinir-1, 100)}"})
 
         if (cbsinir > 100):
             tablo.append({"Harf Notu": "CB", "Gerekli Final Notu": "Alınamaz"})
+        elif (bbsinir <= 0):
+            tablo.append({"Harf Notu": "CB", "Gerekli Final Notu": "-"})
         elif (cbsinir == 100):
             tablo.append({"Harf Notu": "CB", "Gerekli Final Notu": "100"})
         else:
-            tablo.append({"Harf Notu": "CB", "Gerekli Final Notu": f"{cbsinir}-{min(bbsinir-1, 100)}"})
+            tablo.append({"Harf Notu": "CB", "Gerekli Final Notu": f"{max(0, cbsinir)}-{min(bbsinir-1, 100)}"})
 
         if (ccsinir > 100):
             tablo.append({"Harf Notu": "CC", "Gerekli Final Notu": "Alınamaz"})
+        elif (cbsinir <= 0):
+            tablo.append({"Harf Notu": "CC", "Gerekli Final Notu": "-"})
         elif (ccsinir == 100):
             tablo.append({"Harf Notu": "CC", "Gerekli Final Notu": "100"})
         else:
-            tablo.append({"Harf Notu": "CC", "Gerekli Final Notu": f"{ccsinir}-{min(cbsinir-1, 100)}"})
+            tablo.append({"Harf Notu": "CC", "Gerekli Final Notu": f"{max(0, ccsinir)}-{min(cbsinir-1, 100)}"})
 
         if (dcsinir > 100):
             tablo.append({"Harf Notu": "DC", "Gerekli Final Notu": "Alınamaz"})
+        elif (ccsinir <= 0):
+            tablo.append({"Harf Notu": "DC", "Gerekli Final Notu": "-"})
         elif (dcsinir == 100):
             tablo.append({"Harf Notu": "DC", "Gerekli Final Notu": "100"})
         else:
-            tablo.append({"Harf Notu": "DC", "Gerekli Final Notu": f"{dcsinir}-{min(ccsinir-1, 100)}"})
+            tablo.append({"Harf Notu": "DC", "Gerekli Final Notu": f"{max(0, dcsinir)}-{min(ccsinir-1, 100)}"})
 
         if (ddsinir > 100):
             tablo.append({"Harf Notu": "DD", "Gerekli Final Notu": "Alınamaz"})
+        elif (dcsinir <= 0):
+            tablo.append({"Harf Notu": "DD", "Gerekli Final Notu": "-"})
         elif (ddsinir == 100):
             tablo.append({"Harf Notu": "DD", "Gerekli Final Notu": "100"})
         else:
-            tablo.append({"Harf Notu": "DD", "Gerekli Final Notu": f"{ddsinir}-{min(dcsinir-1, 100)}"})
+            tablo.append({"Harf Notu": "DD", "Gerekli Final Notu": f"{max(0, ddsinir)}-{min(dcsinir-1, 100)}"})
 
         if (ddsinir <= 0):
             tablo.append({"Harf Notu": "FD", "Gerekli Final Notu": "Alınamaz"})
