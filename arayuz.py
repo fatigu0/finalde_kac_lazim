@@ -4,31 +4,31 @@ import streamlit as st
 def main(): 
     prog = menu()
     st.write("---")
-    if (prog == "1. Finalde kaç lazım?"):
+    if (prog == " Finalde kaç lazım?"):
         fkl()
-    elif (prog == "2. Ortalama Hesaplayıcı"):
+    elif (prog == " Ortalama Hesaplayıcı"):
         ort()
     
 def menu():
-    st.title("FİNALDE KAÇ LAZIM (by fatigu)")
-    prog = st.radio("Program seçin:", ["1. Finalde kaç lazım?", "2. Ortalama Hesaplayıcı"])
+    st.title("FİNALDE KAÇ LAZIM )")
+    prog = st.radio("Program seçin:", [" Finalde kaç lazım?", " Ortalama Hesaplayıcı"])
     return prog
 
 def fkl():
     st.subheader("Finalde kaç lazım?")
-    oran = st.radio("Vize/final oranınız 40/60 mı? (E/H):", ["E", "H"]).lower()
-    if (oran == "e"):
+    oran = st.radio("Vize/final oranınız 40/60 mı? :", ["Evet", "Hayır"]).lower()
+    if (oran == "evet"):
         vizekat = 40
         finalkat = 60
         digerkat = 0
-    elif (oran == "h"):
+    elif (oran == "hayır"):
         vizekat = st.number_input("Vizenin ders notuna oranı: %", min_value=0.0, max_value=100.0)
         finalkat = st.number_input("Finalin ders notuna oranı: %", min_value=0.0, max_value=100.0)
         digerkat = st.number_input("Sınav harici oran: %", min_value=0.0, max_value=100.0)
 
     vizenot = st.number_input("Vizede kaç aldın?:", min_value=0.0, max_value=100.0)
     digernot = 0
-    if (oran == "h" and digerkat > 0):
+    if (oran == "hayır" and digerkat > 0):
         digernot = st.number_input("Sınav dışı aldığın not:", min_value=0.0, max_value=100.0)
 
     if st.button("Hesapla"):
@@ -142,7 +142,7 @@ def ort():
     if st.button("Ortalamayı Hesapla"):
         if kreditoplam > 0:
             ortalama = toplampuan / kreditoplam
-            st.write(f"Ortalamanız: {ortalama:.2f}")
+            st.subheader(f"\nOrtalamanız: {ortalama:.2f}")
 
 main()
 
