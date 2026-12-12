@@ -10,7 +10,7 @@ def main():
         ort()
     
 def menu():
-    st.title("FİNALDE KAÇ LAZIM )")
+    st.title("FİNALDE KAÇ LAZIM ")
     prog = st.radio("Program seçin:", [" Finalde kaç lazım?", " Ortalama Hesaplayıcı"])
     return prog
 
