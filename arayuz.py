@@ -10,7 +10,7 @@ def main():
         ort()
     
 def menu():
-    st.title("FİNALDE KAÇ LAZIM ")
+    st.title("FİNALDE KAÇ LAZIM")
     prog = st.radio("Program seçin:", [" Finalde kaç lazım?", " Ortalama Hesaplayıcı"])
     return prog
 
@@ -22,14 +22,14 @@ def fkl():
         finalkat = 60
         digerkat = 0
     elif (oran == "hayır"):
-        vizekat = st.number_input("Vizenin ders notuna oranı: %", min_value=0.0, max_value=100.0)
-        finalkat = st.number_input("Finalin ders notuna oranı: %", min_value=0.0, max_value=100.0)
-        digerkat = st.number_input("Sınav harici oran: %", min_value=0.0, max_value=100.0)
+        vizekat = st.number_input("Vizenin ders notuna oranı: %", min_value=0, max_value=100)
+        finalkat = st.number_input("Finalin ders notuna oranı: %", min_value=0, max_value=100)
+        digerkat = st.number_input("Sınav harici oran: %", min_value=0, max_value=100)
 
-    vizenot = st.number_input("Vizede kaç aldın?:", min_value=0.0, max_value=100.0)
+    vizenot = st.number_input("Vizede kaç aldın?:", min_value=0, max_value=100)
     digernot = 0
     if (oran == "hayır" and digerkat > 0):
-        digernot = st.number_input("Sınav dışı aldığın not:", min_value=0.0, max_value=100.0)
+        digernot = st.number_input("Sınav dışı aldığın not:", min_value=0, max_value=100)
 
     if st.button("Hesapla"):
         for donemnot in range(46, 101):
@@ -115,7 +115,7 @@ def ort():
 
     for i in range(kacders):
         st.write(f"{i+1}.Ders")
-        derskredi = st.number_input("Dersin kredisi:", min_value=0.0, key=f"kredi_{i}")
+        derskredi = st.number_input("Dersin kredisi:", min_value=0, key=f"kredi_{i}")
         dersnotharf = st.text_input("Dersin harf notu:", key=f"not_{i}").lower()
         if (dersnotharf == "aa"):
             dersnotdort = 4
